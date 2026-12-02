@@ -44,6 +44,22 @@ missing the step warns and is skipped, and can be redone by re-running
 | `screen`| GNU screen config |
 | `ai`    | `~/.claude` — agents and skills for Claude Code |
 
+## Tests
+
+```bash
+./tests/test.sh
+```
+
+The test stows the `linux` package into a temporary `$HOME`, checks the SSH
+symlinks and config, rejects tracked private keys, and syntax-checks the shell
+entry points. GitHub Actions runs it on every push and pull request.
+
+## Ansible vs Stow
+
+Stow manages dotfiles only. Ansible is for system provisioning (packages,
+`sshd`, firewall rules, services). Keep them separate; a thin bootstrap script
+can call Ansible first and then `./install server`.
+
 ## Requirements
 
 - [Homebrew](https://brew.sh) (bootstrap installs it)
