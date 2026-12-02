@@ -1,5 +1,5 @@
 # Stow and Dotfiles directories
-export STOW_DIR=$HOME/.dotfiles
+export STOW_DIR=$HOME/src/dotfiles
 export DOTFILES=$STOW_DIR
 
 # Setup DISPLAY variable if one isn't already set

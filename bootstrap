@@ -22,18 +22,18 @@ elif [ `uname` = "FreeBSD" ]; then
 fi
 
 # Now that git is available let's check out or update our dotfiles
-if [ -d ~/.dotfiles ]; then
+if [ -d ~/src/dotfiles ]; then
   PREV=`pwd`
-  cd ~/.dotfiles
+  cd ~/src/dotfiles
   git pull
   cd $PREV
 else
   # TODO: drop -b stow-migration once this branch is merged to master
-  git clone -b stow-migration git@github.com:mahmoudimus/dotfiles.git ~/.dotfiles
+  git clone -b stow-migration git@github.com:mahmoudimus/dotfiles.git ~/src/dotfiles
 fi
 
 # Stow install our apps
-~/.dotfiles/install $1
+~/src/dotfiles/install $1
 
 # Run the update
 if [ "$1" = "mac" ]; then
@@ -51,7 +51,7 @@ if [ "$1" = "mac" ]; then
     mkdir -p ~/src
     GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=15" \
       git clone git@github.com:verygood-ops/dev-tools "$DEV_TOOLS_DIR" || \
-      echo "WARNING: could not clone verygood-ops/dev-tools (no GitHub access?); skipping dev-tools install. Re-run ~/.dotfiles/bootstrap mac once access works." >&2
+      echo "WARNING: could not clone verygood-ops/dev-tools (no GitHub access?); skipping dev-tools install. Re-run ~/src/dotfiles/bootstrap mac once access works." >&2
   fi
   if [ -f "$DEV_TOOLS_DIR/bin/dev-tools-install" ]; then
     # dev-tools-install takes no arguments and prompts on stdin, so give it the

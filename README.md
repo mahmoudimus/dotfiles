@@ -13,12 +13,12 @@ curl -fsSL https://raw.githubusercontent.com/mahmoudimus/dotfiles/stow-migration
 Or, if you've already cloned it:
 
 ```bash
-git clone -b stow-migration git@github.com:mahmoudimus/dotfiles.git ~/.dotfiles
-~/.dotfiles/bootstrap mac
+git clone -b stow-migration git@github.com:mahmoudimus/dotfiles.git ~/src/dotfiles
+~/src/dotfiles/bootstrap mac
 ```
 
 `bootstrap` installs Homebrew (if missing), installs `git`/`stow`, clones/updates
-this repo into `~/.dotfiles`, then hands off to `install`, which stows each
+this repo into `~/src/dotfiles`, then hands off to `install`, which stows each
 package with `stow -R`. Pass `mac` or `server` to pick the package set for
 that machine (see `MAC_PACKAGES`/`SERVER_PACKAGES` in `install`).
 
@@ -36,6 +36,7 @@ missing the step warns and is skipped, and can be redone by re-running
 | `macos` | macOS-only config: `~/Library/Preferences/nsmb.conf` (SMB client) |
 | `zsh`   | `.zshrc`, `.zprofile`, `.zsh/*.zsh` fragments, zinit-managed plugins |
 | `bash`  | bash equivalents, for `server` hosts without zsh |
+| `linux` | Linux/Omarchy SSH client config and `authorized_keys` (stowed after `main` so it wins) |
 | `node`  | nodenv + pnpm setup |
 | `python`| pyenv setup |
 | `rust`  | rustup setup |
