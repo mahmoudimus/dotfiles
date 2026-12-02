@@ -50,9 +50,9 @@ missing the step warns and is skipped, and can be redone by re-running
 ./tests/test.sh
 ```
 
-The test stows the `linux` package into a temporary `$HOME`, checks the SSH
-symlinks and config, rejects tracked private keys, and syntax-checks the shell
-entry points. GitHub Actions runs it on every push and pull request.
+The Python test stows the `linux` package into a temporary `$HOME`, checks
+the SSH symlinks and config, rejects tracked private keys, and syntax-checks
+the shell entry points. GitHub Actions runs it on every push and pull request.
 
 ## Ansible vs Stow
 

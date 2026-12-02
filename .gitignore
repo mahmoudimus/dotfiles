@@ -48,3 +48,7 @@ xmonad/.xmonad/*.errors
 
 # AI Ignores
 ai/.claude/agents/global
+
+# Python
+__pycache__/
+*.pyc
