@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 MAC_PACKAGES="main macos zsh ai node python rust tmux"
-SERVER_PACKAGES="bash main screen tmux"
+SERVER_PACKAGES="bash main linux screen tmux"
 
 STOW_DIR=`dirname $0`
 
@@ -12,12 +12,12 @@ FAILED=""
 case $1 in
   mac)
     for package in $MAC_PACKAGES; do
-      stow -R $package || FAILED="$FAILED $package"
+      stow -R --target="$HOME" $package || FAILED="$FAILED $package"
     done
     ;;
   server)
     for package in $SERVER_PACKAGES; do
-      stow -R $package || FAILED="$FAILED $package"
+      stow -R --target="$HOME" $package || FAILED="$FAILED $package"
     done
     ;;
   *)
