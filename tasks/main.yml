@@ -27,6 +27,31 @@
         force=yes
   when: ansible_distribution == 'MacOSX'
 
+# SSH client and server configuration.
+- name: ensure ~/.ssh exists
+  file: path={{ ansible_env.HOME }}/.ssh state=directory mode=0700
+
+- name: install ssh client config
+  file: src={{ playbook_dir }}/files/ssh/config
+        path={{ ansible_env.HOME }}/.ssh/config
+        state=link force=yes
+
+- name: install authorized_keys
+  copy: src={{ playbook_dir }}/files/ssh/authorized_keys
+        dest={{ ansible_env.HOME }}/.ssh/authorized_keys
+        mode=0600
+
+- name: install sshd drop-in config
+  copy: src={{ playbook_dir }}/files/ssh/sshd_config.d/99-mahmoudimus.conf
+        dest=/etc/ssh/sshd_config.d/99-mahmoudimus.conf
+        mode=0644
+  become: true
+  notify: validate sshd config
+
+- name: enable and start sshd
+  systemd: name=sshd enabled=true state=started
+  become: true
+
 # this part is handled by zsh setup script
 # - name: get current active shell
 #   shell: |

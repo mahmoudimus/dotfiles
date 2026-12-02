@@ -1,0 +1,4 @@
+---
+- name: validate sshd config
+  command: sshd -t
+  become: true
