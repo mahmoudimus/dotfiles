@@ -3,21 +3,21 @@
 MAC_PACKAGES="main macos zsh ai node python rust tmux"
 SERVER_PACKAGES="bash main linux screen tmux"
 
-STOW_DIR=`dirname $0`
+STOW_DIR=$(dirname "$0")
 
-pushd $STOW_DIR > /dev/null
+pushd "$STOW_DIR" > /dev/null || exit
 
 FAILED=""
 
-case $1 in
+case "$1" in
   mac)
     for package in $MAC_PACKAGES; do
-      stow -R --target="$HOME" $package || FAILED="$FAILED $package"
+      stow -R --target="$HOME" "$package" || FAILED="$FAILED $package"
     done
     ;;
   server)
     for package in $SERVER_PACKAGES; do
-      stow -R --target="$HOME" $package || FAILED="$FAILED $package"
+      stow -R --target="$HOME" "$package" || FAILED="$FAILED $package"
     done
     ;;
   *)
@@ -28,8 +28,8 @@ esac
 
 if [ -n "$FAILED" ]; then
   echo "Failed to stow:$FAILED" >&2
-  popd
+  popd || exit
   exit 1
 fi
 
-popd
+popd || exit
