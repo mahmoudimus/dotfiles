@@ -1,6 +1,6 @@
 #!/bin/sh
 
-case $1 in
+case "$1" in
   mac)
     ;;
   server)
@@ -11,29 +11,29 @@ case $1 in
 esac
 
 # First install brew on a mac
-if [ `uname` = "Darwin" ]; then
-  which brew &>/dev/null || \
+if [ "$(uname)" = "Darwin" ]; then
+  command -v brew >/dev/null 2>&1 || \
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
   # Install git and stow
   brew install git stow
-elif [ `uname` = "FreeBSD" ]; then
+elif [ "$(uname)" = "FreeBSD" ]; then
   sudo pkg install git stow
 fi
 
 # Now that git is available let's check out or update our dotfiles
 if [ -d ~/src/dotfiles ]; then
-  PREV=`pwd`
-  cd ~/src/dotfiles
+  PREV=$(pwd)
+  cd ~/src/dotfiles || exit
   git pull
-  cd $PREV
+  cd "$PREV" || exit
 else
   # TODO: drop -b stow-migration once this branch is merged to master
   git clone -b stow-migration git@github.com:mahmoudimus/dotfiles.git ~/src/dotfiles
 fi
 
 # Stow install our apps
-~/src/dotfiles/install $1
+~/src/dotfiles/install "$1"
 
 # Run the update
 if [ "$1" = "mac" ]; then
